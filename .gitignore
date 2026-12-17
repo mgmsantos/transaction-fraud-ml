@@ -1,0 +1,19 @@
+# Python / ambientes virtuais
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dados brutos descompactados e saídas geradas localmente (os .csv.gz e o modelo .joblib são versionados)
+data/raw/*.csv
+data/processed/*.csv
+
+# Sistema / IDE
+.DS_Store
+Thumbs.db
+.vscode/
