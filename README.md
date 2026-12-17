@@ -1,5 +1,13 @@
 # Detecção de Fraudes em Transações Financeiras
 
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Pandas](https://img.shields.io/badge/Pandas-Data_Analysis-150458?logo=pandas&logoColor=white)](https://pandas.pydata.org/)
+[![Scikit-learn](https://img.shields.io/badge/Scikit--learn-Pipelines_%E2%80%A2_LogReg_%E2%80%A2_RF-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+[![LightGBM](https://img.shields.io/badge/LightGBM-Champion_Model-02569B)](https://lightgbm.readthedocs.io/)
+[![XGBoost](https://img.shields.io/badge/XGBoost-Benchmark-EB5424)](https://xgboost.readthedocs.io/)
+[![Matplotlib](https://img.shields.io/badge/Matplotlib_%26_Seaborn-Visualization-11557C)](https://matplotlib.org/)
+[![Jupyter](https://img.shields.io/badge/Jupyter-Notebooks-F37626?logo=jupyter&logoColor=white)](https://jupyter.org/)
+
 Este projeto desenvolve um pipeline completo de Machine Learning para detecção de fraudes em transações financeiras, partindo da análise exploratória até a geração de previsões em lote e uma política operacional de risco.
 
 A base histórica de 2025 reúne 523.525 transações rotuladas e é utilizada para modelagem, validação temporal e teste. Já a base de janeiro de 2026 contém 44.451 transações sem rótulo e representa o cenário real de inferência em produção.
@@ -13,11 +21,11 @@ Na validação temporal (outubro e novembro de 2025), o modelo campeão alcanço
 | Etapa / Modelo (Validação: Out–Nov/2025) | PR-AUC | ROC-AUC | Gap (Treino − Val) | Recall @ Prec ≥ 70% |
 |---|---:|---:|---:|---:|
 | Regressão Logística (Baseline) | 0.4584 | 0.9635 | +0.0184 | 0.00% |
-| Regressão Logística + Feature Eng. (enxuto) | 0.6581 | 0.9841 | +0.0266 | 47.97% |
-| Random Forest (`max_depth=12`, base) | 0.6350 | 0.9826 | +0.1105 | 45.43% |
-| XGBoost (default, base) | 0.6499 | 0.9839 | +0.0966 | 44.94% |
-| LightGBM (default, + FE) | 0.6635 | 0.9845 | +0.0527 | 49.59% |
-| **LightGBM Regularizado (+ FE)** | **0.6630** | **0.9846** | **+0.0306** | **49.74%** |
+| Regressão Logística + Feature Eng. (FE) | 0.6581 | 0.9841 | +0.0266 | 47.97% |
+| Random Forest (base) | 0.6350 | 0.9826 | +0.1105 | 45.43% |
+| XGBoost (base) | 0.6499 | 0.9839 | +0.0966 | 44.94% |
+| LightGBM (FE) | 0.6635 | 0.9845 | +0.0527 | 49.59% |
+| **LightGBM Regularizado (FE)** | **0.6630** | **0.9846** | **+0.0306** | **49.74%** |
 
 Em termos de negócio, a combinação do modelo com uma política de risco em duas faixas protegeu 60,2% das fraudes na validação (`R$ 60,2k`), aplicando bloqueio automático em apenas 2,29% das transações (com 72,0% de precisão) e confirmação leve no app em 1,16%.
 
@@ -176,3 +184,29 @@ python -m src.train
 # 3. Gerar as previsões de janeiro/2026
 python -m src.predict
 ```
+
+---
+
+## 7. Limitações e Cuidados de Interpretação
+
+Ao interpretar os resultados ou adaptar este pipeline para um ambiente real de pagamentos, vale considerar alguns pontos importantes:
+
+- Natureza específica da base: o conjunto de dados não apresenta ruídos operacionais comuns em sistemas financeiros reais, como campos faltantes, atraso no registro de estornos (*chargeback delay*) ou ataques em rajada no mesmo minuto por conta. O descarte de variáveis comportamentais por cliente (como dormência, frequência em 24h e mudança de cidade) é válido para esta base específica e não deve ser generalizado para outros contextos de fraude.
+
+- Ausência de gabarito em janeiro de 2026: como o lote de produção não possui `flag_fraude`, a verificação de qualidade nesse mês é indireta — baseada em estabilidade de entradas (*Covariate Shift*), calibração da probabilidade média prevista e proporção de alertas — e não substitui uma avaliação supervisionada após a chegada dos estornos reais.
+
+- Incerteza sobre a continuidade do *Concept Drift*: com apenas um ano de histórico (`2025`), não é possível afirmar se o ataque em `E-commerce` (20h–21h) em dezembro foi um fenômeno sazonal de fim de ano ou uma mudança permanente. A regra de monitoramento em `acao_final` mitiga o risco imediato por meio de confirmação leve, mas depende de revisão operacional nas primeiras semanas de janeiro para decidir entre desativá-la ou retreinar o modelo com maior peso para dados recentes.
+
+- Proxy financeira simplificada: o cálculo de saldo financeiro direto (valor de fraudes evitadas menos valor de compras legítimas afetadas) oferece uma régua transparente para comparar thresholds, mas em produção uma matriz de custo completa inclui variáveis adicionais, como custo de revisão manual, taxa de aprovação no fluxo de confirmação do app e impacto de falsos positivos no valor de longo prazo (*LTV*) do cliente.
+
+---
+
+## Conecte-se Comigo
+
+*Siga os links abaixo para saber mais sobre minha trajetória profissional e me contatar:*
+
+<div>
+  <a href="mailto:miguel.gms31@gmail.com"><img src="https://img.shields.io/badge/-Gmail-%23333?style=for-the-badge&logo=gmail&logoColor=white" target="_blank"></a>
+  <a href="https://www.linkedin.com/in/miguelgms31/" target="_blank"><img src="https://img.shields.io/badge/-LinkedIn-%230077B5?style=for-the-badge&logo=linkedin&logoColor=white" target="_blank"></a>
+  <a href="http://lattes.cnpq.br/2943203054995050" target="_blank"><img src="https://img.shields.io/badge/-Lattes-%230077B5?style=for-the-badge&logo=google-scholar&logoColor=white" target="_blank"></a>
+</div>
