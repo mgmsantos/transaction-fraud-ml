@@ -104,11 +104,11 @@ Em vez de operar com um único corte binário, analisamos o impacto financeiro e
 
 ![Escolha do Ponto Ótimo: Saldo Financeiro vs. F1-Score](reports/figures/03_threshold_saldo_f1.png)
 
-A faixa entre `0.40` e `0.50` concentrou simultaneamente o maior equilíbrio técnico (`F1 = 62,6%` em `0.40`) e o melhor saldo financeiro direto (`+R$ 27,8k` em `0.50`). A partir dessa leitura, estruturamos uma política em duas faixas (três fluxos operacionais):
+A faixa entre `0.40` e `0.50` concentrou simultaneamente o maior equilíbrio técnico (`F1 = 62,6%` em `0.40`) e o melhor saldo financeiro direto (`+R$ 27,8k` em `0.50`). A partir dessa leitura, estruturamos uma política em duas faixas baseada na probabilidade prevista de fraude pelo modelo (`proba_fraude`):
 
-- Aprovação direta (`score < 0.40`): 96,55% das transações seguem sem qualquer atrito.
-- Confirmação leve no app (`0.40 <= score < 0.60`): 1,16% das transações recebem push ou biometria de confirmação, capturando 525 fraudes extras (`R$ 16,4k`) sem bloqueio duro.
-- Bloqueio automático (`score >= 0.60`): 2,29% das transações são barradas preventivamente com 72,0% de precisão, evitando 1.444 fraudes (`R$ 43,8k`).
+- Aprovação direta (`proba_fraude < 0.40`): 96,55% das transações seguem sem qualquer atrito.
+- Confirmação leve no app (`0.40 <= proba_fraude < 0.60`): 1,16% das transações recebem push ou biometria de confirmação, capturando 525 fraudes extras (`R$ 16,4k`) sem bloqueio duro.
+- Bloqueio automático (`proba_fraude >= 0.60`): 2,29% das transações são barradas preventivamente com 72,0% de precisão, evitando 1.444 fraudes (`R$ 43,8k`).
 
 ---
 
